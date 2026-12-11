@@ -12,6 +12,13 @@
   RewriteCond %{HTTP:X-Forwarded-SSL} !on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
+# Clean links for the Timshi Digitals pages: /timshi-digitals instead of /timshi-digitals.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{THE_REQUEST} \s/(timshi-digitals|timshi-digital-ads)\.html[\s?]
+  RewriteRule ^(timshi-digitals|timshi-digital-ads)\.html$ /$1 [R=301,L]
+  RewriteRule ^(timshi-digitals|timshi-digital-ads)/?$ $1.html [L]
+</IfModule>
 # CGI/FastCGI fallback for the Authorization header.
 <IfModule mod_setenvif.c>
   SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
